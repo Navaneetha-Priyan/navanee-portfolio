@@ -1,26 +1,144 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+
+@plugin 'tailwindcss-animate';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-outfit), sans-serif;
+  --font-body: var(--font-inter), sans-serif;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Minimal Dark Editorial System colors */
+  --background: #0a0a14;
+  --foreground: #f4f4f6;
+  
+  --card: #0e0e1b;
+  --card-foreground: #e4e4e7;
+  
+  --popover: #0e0e1b;
+  --popover-foreground: #e4e4e7;
+  
+  /* Primary brand colors */
+  --primary: #7c6aef;                  /* Electric violet */
+  --primary-foreground: #ffffff;
+  
+  --secondary: #16162a;
+  --secondary-foreground: #f4f4f6;
+  
+  /* Cyber accents */
+  --accent: #38bdf8;                   /* Cyber cyan */
+  --accent-foreground: #0a0a14;
+  
+  --muted: #1e1e35;
+  --muted-foreground: #8e8ea8;
+  
+  /* Success available states */
+  --success: #34d399;                  /* Emerald availability */
+  
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  
+  --border: rgba(255, 255, 255, 0.06);
+  --input: #16162a;
+  --ring: #7c6aef;
+  
+  --radius: 0.5rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-success: var(--success);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50 scroll-smooth;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white font-body;
+  }
+  
+  /* Fluid Typographic Scales using clamp() - Zero static px font sizes */
+  h1 {
+    font-size: clamp(2.5rem, 5vw + 1rem, 4.5rem);
+    line-height: 1.1;
+  }
+  
+  h2 {
+    font-size: clamp(1.8rem, 3vw + 0.8rem, 3rem);
+    line-height: 1.15;
+  }
+  
+  h3 {
+    font-size: clamp(1.3rem, 1.8vw + 0.6rem, 2rem);
+    line-height: 1.2;
+  }
+  
+  p {
+    font-size: clamp(0.95rem, 0.15vw + 0.85rem, 1.06rem);
+    line-height: 1.6;
   }
 }
 
-body {
+/* Custom Scrollbar - Minimal clean style */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(124, 106, 239, 0.25);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(124, 106, 239, 0.45);
+}
+
+/* Premium Editorial Glass System - Backdrop Filter Blur */
+.glass {
+  background: rgba(14, 14, 27, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-interactive {
+  background: rgba(14, 14, 27, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-interactive:hover {
+  background: rgba(18, 18, 35, 0.55);
+  border-color: rgba(124, 106, 239, 0.25);
 }
